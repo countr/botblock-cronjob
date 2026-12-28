@@ -22,14 +22,13 @@ void getCountrData()
       shards,
     );
 
-    await ggApi.postStats({
+    await ggApi.postMetrics({
       serverCount: shards.reduce((a, b) => a + b),
       shardCount: shards.length,
-      shards,
     })
-      .then(stats => {
+      .then(() => {
         // eslint-disable-next-line no-console
-        console.log(`Posted stats to Top.gg: ${JSON.stringify(stats)}`);
+        console.log("Posted stats to Top.gg");
       });
   })
   .catch((err: unknown) => {
